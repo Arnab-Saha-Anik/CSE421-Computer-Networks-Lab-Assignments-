@@ -1,0 +1,101 @@
+﻿1. Erase and Reload router R1 through PC PC1:
+Router>enable
+Router#erase startup-config
+Router#reload
+Would you like to enter the initial configuration dialog? [yes/no]: no
+
+
+
+
+2. Erase and Reload router R2 through PC PC2:
+Router>enable
+Router#erase startup-config
+Router#reload
+Would you like to enter the initial configuration dialog? [yes/no]: no
+
+
+
+
+3. Perform Basic Configuration of router R1:
+Router>enable
+Router#configure terminal
+Router(config)#hostname R1
+R1(config)#no ip domain-lookup
+R1(config)#enable secret class
+R1(config)#banner motd & 
+********************************
+  !!!AUTHORIZED ACCESS ONLY!!!
+********************************
+&
+R1(config)#line console 0
+R1(config-line)#password cisco
+R1(config-line)#login
+R1(config-line)#exit
+R1(config)#line vty 0 4
+R1(config-line)#password cisco
+R1(config-line)#login
+R1(config-line)#exit
+R1(config)#interface fastethernet 0/0
+R1(config-if)#ip address 192.168.1.1 255.255.255.0
+R1(config-if)#no shutdown
+R1(config-if)#interface serial 0/0/0
+R1(config-if)#ip address 192.168.2.1 255.255.255.0
+R1(config-if)#clock rate 64000
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1(config)#exit
+R1#copy running-config startup-config
+
+
+
+
+4. Perform Basic Configuration of router R2:
+Router>enable
+Router#configure terminal
+Router(config)#hostname R2
+R2(config)#no ip domain-lookup
+R2(config)#enable secret class
+R2(config)#banner motd &
+********************************
+  !!!AUTHORIZED ACCESS ONLY!!!
+********************************
+&
+R2(config)#line console 0
+R2(config-line)#password cisco
+R2(config-line)#login
+R2(config-line)#exit
+R2(config)#line vty 0 4
+R2(config-line)#password cisco
+R2(config-line)#login
+R2(config-line)#exit
+R2(config)#interface serial 0/0/0 
+R2(config-if)#ip address 192.168.2.2 255.255.255.0
+R2(config-if)#no shutdown
+R2(config-if)#interface fastethernet 0/0
+R2(config-if)#ip address 192.168.3.1 255.255.255.0
+R2(config-if)#no shutdown
+R2(config-if)#exit
+R2(config)#exit
+R2#copy running-config startup-config
+
+
+
+
+5. Verify and Test the Configurations:
+For router R1:
+R1#show ip route
+R1#show ip interface brief
+For router R2:
+R2#show ip route
+R2#show ip interface brief
+From PC1:
+C:\>ping 192.168.1.1 [successful]
+C:\>ping 192.168.3.10 [unsuccessful]
+C:\>ping 192.168.2.2 [unsuccessful]
+From PC2:
+C:\>ping 192.168.3.1 [successful]
+C:\>ping 192.168.2.1 [unsuccessful]
+From router R1:
+R1#ping 192.168.2.2 [successful]
+From router R2:
+R2#ping 192.168.2.1 [successful]
